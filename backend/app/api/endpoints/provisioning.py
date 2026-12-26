@@ -43,7 +43,7 @@ class IncidentCreate(BaseModel):
     facility_id: int
 
 @router.post("/facilities")
-def create_facility(req: FacilityCreate, db: Session = Depends(deps.get_db), current_user: User = Depends(deps.get_current_user), _: None = Depends(deps.RoleChecker(["SYSTEM_ADMIN"]))):
+def create_facility(req: FacilityCreate, db: Session = Depends(deps.get_db), current_user: User = Depends(deps.get_current_user), _: None = Depends(deps.RoleChecker(["ADMIN", "SYSTEM_ADMIN"]))):
     f = Facility(name=req.name, code=req.code)
     db.add(f)
     db.commit()
@@ -51,7 +51,7 @@ def create_facility(req: FacilityCreate, db: Session = Depends(deps.get_db), cur
     return f
 
 @router.post("/wards")
-def create_ward(req: WardCreate, db: Session = Depends(deps.get_db), current_user: User = Depends(deps.get_current_user), _: None = Depends(deps.RoleChecker(["SYSTEM_ADMIN"]))):
+def create_ward(req: WardCreate, db: Session = Depends(deps.get_db), current_user: User = Depends(deps.get_current_user), _: None = Depends(deps.RoleChecker(["ADMIN", "SYSTEM_ADMIN"]))):
     w = Ward(name=req.name)
     db.add(w)
     db.commit()
@@ -59,7 +59,7 @@ def create_ward(req: WardCreate, db: Session = Depends(deps.get_db), current_use
     return w
 
 @router.post("/beds")
-def create_bed(req: BedProvision, db: Session = Depends(deps.get_db), current_user: User = Depends(deps.get_current_user), _: None = Depends(deps.RoleChecker(["SYSTEM_ADMIN", "FACILITY_MANAGER"]))):
+def create_bed(req: BedProvision, db: Session = Depends(deps.get_db), current_user: User = Depends(deps.get_current_user), _: None = Depends(deps.RoleChecker(["ADMIN", "SYSTEM_ADMIN", "FACILITY_MANAGER"]))):
     b = Bed(name=req.name, ward_id=req.ward_id, state=req.state)
     db.add(b)
     db.commit()
@@ -67,7 +67,7 @@ def create_bed(req: BedProvision, db: Session = Depends(deps.get_db), current_us
     return b
 
 @router.post("/users")
-def create_user(req: UserCreate, db: Session = Depends(deps.get_db), current_user: User = Depends(deps.get_current_user), _: None = Depends(deps.RoleChecker(["SYSTEM_ADMIN"]))):
+def create_user(req: UserCreate, db: Session = Depends(deps.get_db), current_user: User = Depends(deps.get_current_user), _: None = Depends(deps.RoleChecker(["ADMIN", "SYSTEM_ADMIN"]))):
     hashed_pw = pwd_context.hash(req.password)
     u = User(username=req.username, email=req.email, hashed_password=hashed_pw, role_id=req.role_id)
     db.add(u)
@@ -76,7 +76,7 @@ def create_user(req: UserCreate, db: Session = Depends(deps.get_db), current_use
     return {"id": u.id, "username": u.username}
 
 @router.post("/equipment")
-def create_equipment(req: EquipmentCreate, db: Session = Depends(deps.get_db), current_user: User = Depends(deps.get_current_user), _: None = Depends(deps.RoleChecker(["SYSTEM_ADMIN", "FACILITY_MANAGER"]))):
+def create_equipment(req: EquipmentCreate, db: Session = Depends(deps.get_db), current_user: User = Depends(deps.get_current_user), _: None = Depends(deps.RoleChecker(["ADMIN", "SYSTEM_ADMIN", "FACILITY_MANAGER"]))):
     e = Equipment(name=req.name, facility_id=req.facility_id)
     db.add(e)
     db.commit()
@@ -84,7 +84,7 @@ def create_equipment(req: EquipmentCreate, db: Session = Depends(deps.get_db), c
     return e
 
 @router.post("/incidents")
-def create_incident(req: IncidentCreate, db: Session = Depends(deps.get_db), current_user: User = Depends(deps.get_current_user), _: None = Depends(deps.RoleChecker(["SYSTEM_ADMIN", "FACILITY_MANAGER"]))):
+def create_incident(req: IncidentCreate, db: Session = Depends(deps.get_db), current_user: User = Depends(deps.get_current_user), _: None = Depends(deps.RoleChecker(["ADMIN", "SYSTEM_ADMIN", "FACILITY_MANAGER"]))):
     i = Incident(type=req.type, priority=req.priority, description=req.description, facility_id=req.facility_id)
     db.add(i)
     db.commit()

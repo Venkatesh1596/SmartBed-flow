@@ -62,8 +62,8 @@ export const SLAMonitor: React.FC<SLAMonitorProps> = ({ summary, workflows }) =>
                         </tr>
                     </thead>
                     <tbody className="bg-white divide-y divide-gray-200">
-                        {workflows.map((wf) => (
-                            <tr key={wf.id}>
+                        {workflows.map((wf, idx) => (
+                            <tr key={`${wf.workflow_type}-${wf.bed_id}-${idx}`}>
                                 <td className="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">#{wf.bed_id}</td>
                                 <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-500">{wf.workflow_type}</td>
                                 <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-500">{wf.status}</td>

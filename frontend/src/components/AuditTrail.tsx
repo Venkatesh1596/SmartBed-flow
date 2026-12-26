@@ -89,7 +89,7 @@ const AuditTrail: React.FC = () => {
                         <tbody className="bg-white divide-y divide-slate-200">
                             {logs.map(log => (
                                 <tr key={log.id} className="hover:bg-slate-50">
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">{new Date(log.timestamp).toLocaleString()}</td>
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">{new Date(log.timestamp || (log as any).created_at).toLocaleString()}</td>
                                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">{log.username || log.user_id || 'System'}</td>
                                     <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-700">
                                         <span className="px-2 py-1 bg-slate-100 rounded-md text-xs font-medium">{log.action}</span>

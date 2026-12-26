@@ -75,8 +75,8 @@ pip install -r requirements.txt
 # Run database migrations to sync schema
 alembic upgrade head
 
-# Seed synthetic demo data
-python -m scripts.seed_demo_data
+# Seed synthetic demo data (idempotent)
+python seed_demo.py
 ```
 
 ### 3. Frontend Setup
@@ -145,11 +145,6 @@ Extensive documentation mapping the complete API-to-Database lifecycle, Operatio
 
 ---
 *Built for modern hospital operational intelligence.*
-  
-## ?? Technical Documentation  
-- [API Reference](docs/api-reference.md)  
-- [Database Schema](docs/database-schema.md)  
-
 
 ## 📚 Technical Documentation
 - [API Reference](docs/api-reference.md)

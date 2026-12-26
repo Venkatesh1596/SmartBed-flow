@@ -184,8 +184,8 @@ const WorkloadPrioritization = () => {
                                 </select>
                                 <select value={filterQueue} onChange={(e) => setFilterQueue(e.target.value)} className="text-xs border-slate-300 rounded">
                                     <option value="ALL">All Queues</option>
-                                    {[...new Set(priorities.map(p => p.type))].map(type => (
-                                        <option key={type} value={type}>{type}</option>
+                                    {[...new Set(priorities.map(p => p.type).filter(Boolean))].map((type, idx) => (
+                                        <option key={`${type}-${idx}`} value={type}>{type}</option>
                                     ))}
                                 </select>
                             </div>
@@ -327,7 +327,10 @@ const WorkloadPrioritization = () => {
                         <h2 className="text-lg font-bold text-rose-900 mb-1 flex items-center gap-2"><AlertTriangle className="w-5 h-5" /> Critical Workload</h2>
                         <p className="text-rose-700 text-sm">Review workloads that have breached SLA or have critical impact on patient flow.</p>
                     </div>
-                    <button className="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-medium rounded-lg transition-colors shadow-sm whitespace-nowrap">
+                    <button
+                        onClick={() => setFilterPriority('CRITICAL')}
+                        className="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-medium rounded-lg transition-colors shadow-sm whitespace-nowrap"
+                    >
                         Review Critical Items
                     </button>
                 </div>

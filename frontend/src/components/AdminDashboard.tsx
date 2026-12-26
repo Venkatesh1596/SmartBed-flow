@@ -10,27 +10,37 @@ import {
     type AdminConfiguration,
     type AdminUser
 } from '../api/dashboardApi';
+import { getMasterData } from '../api/provisioningApi';
 
 import { ProvisioningModals } from './ProvisioningModals';
+
+interface RoleOption {
+    id: number;
+    name: string;
+}
 
 export default function AdminDashboard() {
     const [health, setHealth] = useState<SystemHealth | null>(null);
     const [config, setConfig] = useState<AdminConfiguration[]>([]);
     const [users, setUsers] = useState<AdminUser[]>([]);
+    const [roles, setRoles] = useState<RoleOption[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
     const loadData = async () => {
         setLoading(true);
+        setError(null);
         try {
-            const [healthData, configData, usersData] = await Promise.all([
+            const [healthData, configData, usersData, masterData] = await Promise.all([
                 fetchSystemHealth(),
                 fetchAdminConfiguration(),
-                fetchAdminUsers()
+                fetchAdminUsers(),
+                getMasterData().catch(() => ({ roles: [] }))
             ]);
             setHealth(healthData);
             setConfig(configData);
             setUsers(usersData);
+            setRoles(masterData?.roles || []);
         } catch (error: any) {
             console.error("Failed to load admin data", error);
             setError(error.message || "Failed to load admin dashboard data.");
@@ -50,10 +60,11 @@ export default function AdminDashboard() {
         loadData();
     }, []);
 
-    const handleRoleChange = async (userId: number, newRole: string) => {
+    const handleRoleChange = async (userId: number, newRoleId: number) => {
         try {
-            await updateAdminUserRole(userId, newRole);
-            setUsers(users.map(u => u.id === userId ? { ...u, role: newRole } : u));
+            await updateAdminUserRole(userId, newRoleId);
+            const matchedRole = roles.find(r => r.id === newRoleId);
+            setUsers(users.map(u => u.id === userId ? { ...u, role: matchedRole || u.role } : u));
         } catch (error) {
             console.error("Failed to update role", error);
         }
@@ -139,14 +150,19 @@ export default function AdminDashboard() {
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap">
                                             <select
-                                                value={user.role}
-                                                onChange={(e) => handleRoleChange(user.id, e.target.value)}
+                                                value={typeof user.role === 'object' && user.role !== null ? user.role.id : ''}
+                                                onChange={(e) => handleRoleChange(user.id, Number(e.target.value))}
                                                 className="block w-full pl-3 pr-10 py-2 text-base border-slate-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
                                             >
-                                                <option value="Admin">Admin</option>
-                                                <option value="Manager">Manager</option>
-                                                <option value="Staff">Staff</option>
-                                                <option value="Viewer">Viewer</option>
+                                                {roles.length > 0 ? (
+                                                    roles.map(r => (
+                                                        <option key={r.id} value={r.id}>{r.name}</option>
+                                                    ))
+                                                ) : (
+                                                    <option value={typeof user.role === 'object' && user.role !== null ? user.role.id : ''}>
+                                                        {typeof user.role === 'object' && user.role !== null ? user.role.name : String(user.role || '')}
+                                                    </option>
+                                                )}
                                             </select>
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap">

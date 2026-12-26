@@ -17,9 +17,7 @@ import {
   BellRing,
   ClipboardList,
   ShieldCheck,
-  TrendingDown,
-  SprayCan,
-  Truck
+  TrendingDown
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -53,8 +51,6 @@ const navGroups: SidebarGroup[] = [
     title: 'OPERATIONS',
     items: [
       { to: '/capacity', label: 'Capacity', icon: <LineChart size={18} /> },
-      { to: '/evs', label: 'EVS', icon: <SprayCan size={18} /> },
-      { to: '/transport', label: 'Transport', icon: <Truck size={18} /> },
       { to: '/events', label: 'Events', icon: <CalendarClock size={18} /> },
       { to: '/notifications', label: 'Notifications', icon: <BellRing size={18} /> },
       { to: '/orchestration', label: 'Orchestration', icon: <Sparkles size={18} /> },

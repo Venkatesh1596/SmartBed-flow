@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { fetchBeds, fetchBedAvailabilityPredictions, fetchBedSLA } from '../api/dashboardApi';
 import type { Bed, BedAvailabilityPrediction } from '../api/dashboardApi';
 import { useAuth } from '../context/AuthContext';
@@ -6,6 +7,7 @@ import { Card, CardHeader, CardTitle, CardContent, StatusBadge, EmptyState, Load
 import { BedDouble, ShieldCheck, Clock, Search } from 'lucide-react';
 
 export default function BedsList() {
+    const navigate = useNavigate();
     const [beds, setBeds] = useState<Bed[]>([]);
     const [predictions, setPredictions] = useState<Record<number, BedAvailabilityPrediction>>({});
     const [bedSLAs, setBedSLAs] = useState<Record<number, any>>({});
@@ -113,7 +115,10 @@ export default function BedsList() {
                         />
                     </div>
                     {canManageBeds && (
-                        <button className="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-md text-sm font-medium whitespace-nowrap shadow-sm transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
+                        <button
+                            onClick={() => navigate('/admin')}
+                            className="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-md text-sm font-medium whitespace-nowrap shadow-sm transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
+                        >
                             Add Bed
                         </button>
                     )}

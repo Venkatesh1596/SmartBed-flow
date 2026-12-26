@@ -20,11 +20,12 @@ interface StatusBadgeProps {
 }
 
 export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, className = '', showIcon = true }) => {
-  const normalized = status.toUpperCase().replace(' ', '_') as OperationalStatus | string;
+  const safeStatus = String(status || 'UNKNOWN');
+  const normalized = safeStatus.toUpperCase().replace(/\s+/g, '_') as OperationalStatus | string;
 
   let variant: BadgeVariant = 'default';
   let Icon = Clock;
-  let label = status.toUpperCase();
+  let label = safeStatus.toUpperCase();
 
   switch (normalized) {
     case 'READY':

@@ -173,7 +173,7 @@ const Dashboard: React.FC = () => {
             </div>
             <div className="hidden md:block w-8 border-t-2 border-dashed border-slate-300"></div>
             <div className="text-center flex-1">
-              <div className="w-12 h-12 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mx-auto mb-2 font-bold">12</div>
+              <div className="w-12 h-12 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mx-auto mb-2 font-bold">{summary.capacity?.ready || 0}</div>
               <p className="text-sm font-medium">Discharge</p>
             </div>
             <div className="hidden md:block w-8 border-t-2 border-dashed border-slate-300"></div>

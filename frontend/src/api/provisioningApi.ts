@@ -1,4 +1,5 @@
-const API_URL = 'http://localhost:8000/api/provisioning';
+const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api';
+const API_URL = `${API_BASE}/provisioning`;
 
 const getHeaders = () => {
     const token = localStorage.getItem('token');
@@ -9,6 +10,10 @@ const getHeaders = () => {
 };
 
 const handleResponse = async (res: Response) => {
+    if (res.status === 401) {
+        window.dispatchEvent(new Event('auth:unauthorized'));
+        throw new Error('Unauthorized');
+    }
     if (!res.ok) {
         const errorData = await res.json().catch(() => ({}));
         throw new Error(errorData.detail || 'API Error');

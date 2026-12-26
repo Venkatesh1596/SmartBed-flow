@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { RefreshCw, Activity, ShieldAlert, CheckCircle2, Clock, Server, AlertTriangle, Zap, Users } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent, StatusBadge, EmptyState, LoadingSkeleton } from './ui';
 import { 
@@ -16,6 +17,7 @@ import {
 } from '../api/dashboardApi';
 
 export default function WorkflowOrchestration() {
+    const navigate = useNavigate();
     const [summary, setSummary] = useState<OrchestrationSummary | null>(null);
     const [blockers, setBlockers] = useState<WorkflowBlocker[]>([]);
     const [pressures, setPressures] = useState<WardPressure[]>([]);
@@ -252,7 +254,12 @@ export default function WorkflowOrchestration() {
                                             <span className="text-xs flex items-center gap-1 bg-slate-100 text-slate-600 px-2 py-1 rounded-md">
                                                 <Users className="w-3 h-3" /> {task.assigned_to || 'Unassigned'}
                                             </span>
-                                            <button className="text-sm font-medium text-primary-600 hover:text-primary-700">Assign</button>
+                                            <button
+                                                onClick={() => navigate('/beds')}
+                                                className="text-sm font-medium text-primary-600 hover:text-primary-700"
+                                            >
+                                                View Beds
+                                            </button>
                                         </div>
                                     </div>
                                 ))}
